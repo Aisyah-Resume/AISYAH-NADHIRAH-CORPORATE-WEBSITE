@@ -1,0 +1,690 @@
+/* GLOBAL SETUP */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-color: #004D40; 
+}
+
+/* HEADER SECTION */
+header {
+    background-color: #01261c;
+    color: #ffffff;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-section { 
+    display: flex; 
+    align-items: center; 
+}
+
+.logo-section img { 
+    width: 45px; 
+    margin-right: 12px; 
+}
+
+.logo-section h1 { 
+    font-size: 18px; 
+    letter-spacing: 1px; 
+    text-transform: uppercase; 
+}
+
+nav ul li { 
+    display: inline; 
+    margin-left: 20px; 
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 13px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav ul li a:hover { 
+    color: #FFB300; 
+}
+
+/* MAIN CONTENT LAYOUT */
+main {
+    flex: 1 0 auto;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.container {
+    background-color: #ffffff;
+    width: 95%;
+    max-width: 1200px;
+    min-height: 70vh;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HOME HERO SECTION */
+.home-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* Optional: slightly lower the image for better balance */
+.image-side img {
+    margin-top: 10px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .home-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .image-side img {
+        margin-top: 25px;
+    }
+}
+
+/* ACTIVITY GRID & CARDS */
+.activity-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    width: calc(33.333% - 20px);
+    min-width: 300px;
+}
+
+.card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.15); }
+
+.card-img { width: 100%; height: 200px; object-fit: cover; }
+
+.card-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+
+.card-content h3 { color: #01261c; margin-bottom: 12px; font-size: 20px; border-bottom: 2px solid #FFB300; padding-bottom: 5px; }
+
+.card-content p { color: #555; font-size: 14px; line-height: 1.6; margin-bottom: 15px; }
+
+.view-gallery-btn {
+    display: block; width: 100%; padding: 12px; background: #01261c; color: white;
+    text-align: center; text-decoration: none; font-weight: bold; border-radius: 6px; transition: 0.3s;
+    margin-top: auto;
+}
+
+.view-gallery-btn:hover { background: #FFB300; color: #01261c; }
+
+/* GALLERY GRID INSIDE POPUP */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.gallery-grid a img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.gallery-grid a img:hover { transform: scale(1.05); filter: brightness(0.8); border: 2px solid #FFB300; }
+
+/* POPUP OVERLAY SYSTEM */
+.overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); visibility: hidden; opacity: 0;
+    display: flex; align-items: center; justify-content: center; z-index: 2000; transition: 0.3s;
+}
+
+.overlay:target { visibility: visible; opacity: 1; }
+
+.popup-box { 
+    background: #fff; padding: 40px; border-radius: 15px; 
+    width: 90%; max-width: 800px; max-height: 85vh; 
+    overflow-y: auto; text-align: center; 
+}
+
+/* JUSTIFY TEXT IN POPUP-BOX (For Vision & Mission) */
+.popup-box p {
+    text-align: justify;
+    line-height: 1.8;
+}
+
+/* IMAGE POPUP SIZE FIX */
+.img-popup {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9); visibility: hidden; opacity: 0;
+    display: flex; align-items: center; justify-content: center; z-index: 4000; transition: 0.3s;
+}
+
+.img-popup:target { visibility: visible; opacity: 1; }
+
+.img-popup img { 
+    width: 500px; 
+    height: auto; 
+    border: 10px solid #fff; 
+    border-radius: 10px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 600px) {
+    .img-popup img { width: 85%; }
+}
+
+.close-btn { 
+    margin-top: 20px; display: inline-block; padding: 8px 20px; 
+    background: #FFB300; color: #000; font-weight: bold; 
+    text-decoration: none; border-radius: 5px; 
+}
+
+/* FOOTER SECTION */
+footer {
+    background-color: #01261c;
+    color: #ffffff;
+    padding: 25px 0;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: auto;
+}
+
+footer a { color: #ffffff; font-weight: bold; }
+
+/* LEARN MORE BUTTON (Home Page) */
+.learn-more-btn {
+    display: inline-block; padding: 12px 30px; background-color: #004D40; color: #ffffff;
+    text-decoration: none; font-weight: bold; font-size: 14px; border-radius: 5px;
+    border: 2px solid #004D40; transition: 0.3s ease; cursor: pointer;
+}
+
+.learn-more-btn:hover { background-color: #FFB300; color: #01261c; border-color: #FFB300; transform: translateY(-2px); }
+
+/* GRID SYSTEM (About Page) */
+.grid-layout { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px; }
+
+.grid-item {
+    background: #f8f9fa; border: 1px solid #ddd; padding: 30px; text-align: center; 
+    text-decoration: none; color: #01261c; font-weight: bold; border-radius: 8px; transition: 0.3s;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.grid-item:hover { background: #004D40; color: #fff; }
+
+/* --- CONTACT SECTION --- */
+.contact-wrapper {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: nowrap;
+}
+
+/* ADD LIGHT GREEN COLOR TO 4 ABOUT PAGE BOXES */
+.green-box {
+    background-color: #d0f0c0;  /* light green background */
+    border: 1px solid #b0e0a0;  /* matching light green border */
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.info-block h3 {
+    border-left: 5px solid #FFB300;
+    padding-left: 10px;
+    margin-bottom: 15px;
+    color: #01261c;
+}
+
+.contact-item-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.contact-item-row span {
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+}
+
+.contact-item-row img {
+    width: 60px;
+    height: auto;
+    transition: 0.3s ease;
+}
+
+.contact-item-row img:hover { transform: scale(1.1); }
+
+.map-box {
+    flex: 1.5;
+    height: 480px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+}
+
+/* --- DONATION SECTION (WIDE LAYOUT) --- */
+
+/* Main container spacing */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* Page Title */
+.main-title {
+    text-align: center;
+    color: #01261c;
+    margin-bottom: 50px;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+/* The Main Wide Card - Side by Side Layout */
+.donation-card-wide {
+    background: #ffffff;
+    border-radius: 20px;
+    display: flex; /* Enables horizontal layout */
+    align-items: center; 
+    justify-content: space-between;
+    padding: 60px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    border-top: 8px solid #FFB300; /* Yellow accent */
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 40px;
+}
+
+/* Columns for Bank (Left) and QR (Right) */
+.donation-left, .donation-right {
+    flex: 1;
+    text-align: center;
+}
+
+/* Icon Styling */
+.card-header .icon {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* Bank Account Box (Dark Green) */
+.account-box-static {
+    background: #01261c;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.acc-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #bdc3c7;
+    margin-bottom: 5px;
+}
+
+.acc-val {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+/* Vertical Line in the middle */
+.vertical-divider {
+    width: 1px;
+    height: 300px;
+    background-color: #eeeeee;
+}
+
+/* QR Code Image */
+.qr-code-img {
+    width: 220px;
+    height: auto;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+/*  PURE CSS QR POPUP STYLES  */
+
+/* Hide the checkbox logic */
+#zoom-check {
+    display: none;
+}
+
+/* Cursor pointer for the small QR */
+.qr-trigger img {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+}
+
+.qr-trigger img:hover {
+    opacity: 0.8;
+}
+
+/* Modal Background Container */
+.qr-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000; /* High z-index to stay on top */
+}
+
+/* Dark overlay behind the image */
+.popup-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+}
+
+/* Centered Image Box */
+.popup-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.popup-content img {
+    width: 100%;
+    border: 8px solid #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+/* Close button (X) */
+.close-btn {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    color: white;
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #ff0000;
+}
+
+/* LOGIC: When checkbox is checked, show popup */
+#zoom-check:checked ~ .qr-popup {
+    display: block;
+}
+
+/* WhatsApp Link Button */
+.whatsapp-cta {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 14px 30px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-cta:hover {
+    background: #1eb954;
+    transform: translateY(-3px);
+}
+
+/* Bottom Disclaimer */
+.disclaimer-text {
+    text-align: center;
+    font-size: 11px;
+    color: #999;
+    margin-top: 50px;
+}
+
+/*  MOBILE RESPONSIVE  */
+/* This makes the card vertical when viewed on phones */
+@media (max-width: 850px) {
+    .donation-card-wide {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+    
+    .vertical-divider {
+        width: 100%;
+        height: 1px;
+        margin: 30px 0;
+    }
+}
+/* HOME 3 IMAGE COLUMN (ADD ONLY)  */
+
+.home-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.home-gallery img {
+    width: 180px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.home-gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* WHY JOIN US SECTION  */
+.why-join-us {
+    margin-top: 40px;
+}
+
+.why-join-us h3 {
+    color: #004D40;
+    font-size: 24px;
+    margin-bottom: 15px;
+    border-bottom: 3px solid #004D40; 
+    padding-bottom: 5px;
+    display: inline-block; 
+}
+
+.why-join-us ul {
+    margin-top: 15px;
+    padding-left: 20px; /* indent for bullets */
+    color: #444;
+    line-height: 1.6;
+}
+
+.why-join-us ul li {
+    margin-bottom: 8px;
+}
+
+  /*  GALLERY POPUP OVERLAY  */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Dimmed background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.3s ease;
+    z-index: 3000;
+}
+
+.overlay:target {
+    visibility: visible;
+    opacity: 1;
+}
+
+/*  THE POPUP BOX  */
+.popup-box {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 850px;
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: center;
+    position: relative; /* CRITICAL: Keeps the close button inside this box */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.popup-box h2 {
+    color: #01261c;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #FFB300;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/*  THE CLOSE BUTTON  */
+.close-btn {
+    position: absolute;   
+    top: 15px;            
+    right: 20px;          
+    background: #FFB300;  
+    color: #01261c;     
+    padding: 8px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;      
+    border-radius: 5px;
+    transition: 0.3s;
+    line-height: 1;
+    z-index: 10;
+}
+
+.close-btn:hover {
+    background: #01261c;
+    color: #fff;
+}
+
+/*  FULLSCREEN IMAGE MAGNIFIER  */
+.img-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    visibility: hidden;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4000;
+}
+
+.img-popup:target {
+    visibility: visible;
+    opacity: 1;
+}
+
+.img-popup img {
+    max-width: 90%;
+    max-height: 80%;
+    border: 5px solid #fff;
+    border-radius: 5px;
+}
+
+/*  CONTACT SECTION STYLING  */
+
+.contact-container {
+    max-width: 600px;
+    margin: 20px 0;
+}
+
+.contact-heading {
+    color: #01261c;
+    margin-bottom: 25px;
+    border-left: 5px solid #FFB300;
+    padding-left: 15px;
+}
+
+/* Aligning Icon and Text in a Row */
+.contact-row {
+    display: flex;
+    align-items: center; 
+    margin-bottom: 20px;
+    gap: 20px;           
+}
+
+/* Ensuring all icons are the exact same size */
+.icon-box {
+    width: 50px;         
+    display: flex;
+    justify-content: center;
+}
+
+.contact-icon {
+    width: 40px;         
+    height: 40px;        
+    object-fit: contain;
+    flex-shrink: 0;      
+}
+
+.contact-text {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.5;
+}
